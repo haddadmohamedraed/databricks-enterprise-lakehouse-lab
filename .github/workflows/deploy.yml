@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Databricks CLI
-        uses: databricks/setup-cli@master
+        uses: databricks/setup-cli@v1.12.1
       - name: Validate
         env:
           DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
