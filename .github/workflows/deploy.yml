@@ -2,7 +2,7 @@ name: Deploy Databricks Bundle
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [master]
 
 # Free Edition is best used with local interactive OAuth for learning.
 # For enterprise CI/CD use workload identity / OAuth M2M and store only non-secret identifiers in GitHub.
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Databricks CLI
-        uses: databricks/setup-cli@main
+        uses: databricks/setup-cli@master
       - name: Validate
         env:
           DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
