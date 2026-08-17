@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lakehouse_lab"
+version = "0.1.0"
+description = "Hands-on Databricks lakehouse, analytics engineering, governance and CI/CD lab"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml>=6"]
+databricks-local = ["pyspark>=3.5,<5"]
+
+[project.scripts]
+bootstrap = "lakehouse_lab.jobs.bootstrap:main"
+bronze = "lakehouse_lab.jobs.bronze:main"
+silver = "lakehouse_lab.jobs.silver:main"
+gold = "lakehouse_lab.jobs.gold:main"
+semantic = "lakehouse_lab.jobs.semantic:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/unit"]

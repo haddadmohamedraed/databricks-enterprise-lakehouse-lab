@@ -1,0 +1,17 @@
+# OPTIONAL. Do not rename to .yml until you have authored/exported the assets.
+# Current Databricks Bundles can manage AI/BI dashboards and Genie agents.
+# The safest workflow is: author once in the UI -> `databricks bundle generate` -> commit generated JSON.
+resources:
+  dashboards:
+    sales_dashboard:
+      display_name: Sales Executive Dashboard
+      file_path: ../dashboards/sales_dashboard.lvdash.json
+      dataset_catalog: ${var.catalog}
+      dataset_schema: semantic
+
+  genie_spaces:
+    sales_genie:
+      title: Sales & Customer Analytics
+      description: Governed natural-language analytics over the sales metric view.
+      warehouse_id: <YOUR_SQL_WAREHOUSE_ID>
+      file_path: ../genie/sales.geniespace.json

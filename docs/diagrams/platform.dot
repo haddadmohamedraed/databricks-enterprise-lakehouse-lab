@@ -1,0 +1,33 @@
+digraph G {
+  graph [rankdir=LR, labelloc=t, label="Databricks Enterprise Lakehouse Lab — Platform Architecture", fontsize=20, nodesep=0.45, ranksep=0.7];
+  node [shape=box, style="rounded", fontname="DejaVu Sans"];
+  edge [fontname="DejaVu Sans"];
+  github [label="GitHub\nPRs + Actions"];
+  cli [label="Ubuntu\nGit + Databricks CLI + pytest"];
+  bundle [label="Declarative Automation Bundle\nYAML + wheel + SQL"];
+  volume [label="Unity Catalog Managed Volume\nsource file landing"];
+  bronze [label="BRONZE\nraw Delta + metadata"];
+  silver [label="SILVER\nclean + typed + deduped"];
+  gold [label="GOLD\nfact_sales + dimensions"];
+  metric [label="SEMANTIC\nUnity Catalog Metric View"];
+  dashboard [label="AI/BI Dashboard"];
+  genie [label="Genie Agent"];
+  job [label="Lakeflow Job\nserverless wheel tasks"];
+  pipeline [label="Lakeflow Pipeline\nAuto Loader + expectations"];
+  ops [label="OPS\nDelta history + system tables\nquery profile + event log + alerts"];
+  github -> cli [label=" clone / push"];
+  cli -> bundle [label=" validate / deploy"];
+  bundle -> job;
+  bundle -> pipeline;
+  volume -> bronze [label=" batch"];
+  volume -> pipeline [label=" files"];
+  job -> bronze;
+  bronze -> silver;
+  silver -> gold;
+  gold -> metric;
+  metric -> dashboard;
+  metric -> genie;
+  pipeline -> ops [style=dashed];
+  job -> ops [style=dashed];
+  gold -> ops [style=dashed];
+}

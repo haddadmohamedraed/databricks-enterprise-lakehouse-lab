@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, labelloc=t, label="GitHub + Databricks CI/CD", fontsize=20];
+  node [shape=box, style="rounded", fontname="DejaVu Sans"];
+  dev [label="Feature branch"];
+  pr [label="Pull Request"];
+  tests [label="GitHub Actions CI\nunit tests\nstatic YAML checks\nwheel build"];
+  review [label="Code review"];
+  main [label="main"];
+  auth [label="OAuth M2M\nenterprise template"];
+  validate [label="bundle validate"];
+  deploy [label="bundle deploy"];
+  dbx [label="Databricks target"];
+  verify [label="integration / smoke tests"];
+  dev -> pr -> tests -> review -> main -> auth -> validate -> deploy -> dbx -> verify;
+}

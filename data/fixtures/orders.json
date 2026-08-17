@@ -1,0 +1,13 @@
+[
+  {
+    "order_id": 1,
+    "customer_id": 1,
+    "product_id": 1,
+    "quantity": 1,
+    "gross_amount": 100.0,
+    "discount_amount": 10.0,
+    "status": "PAID",
+    "channel": "WEB",
+    "order_ts": "2026-08-01T10:00:00Z"
+  }
+]

@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, labelloc=t, label="Medallion Architecture and Responsibility Boundaries", fontsize=20];
+  node [shape=record, fontname="DejaVu Sans"];
+  source [label="{SOURCE|customers|orders|products|events}"];
+  bronze [label="{BRONZE|source fidelity|ingestion timestamp|source filename|schema drift visibility}"];
+  silver [label="{SILVER|type casting|deduplication|normalization|quarantine/data quality}"];
+  gold [label="{GOLD|fact_sales|dim_customer|dim_product|dim_date}"];
+  semantic [label="{SEMANTIC|business fields|Revenue|Order Count|Average Order Value}"];
+  consume [label="{CONSUMPTION|SQL|AI/BI Dashboard|Genie}"];
+  source -> bronze [label=" ingest"];
+  bronze -> silver [label=" technical truth"];
+  silver -> gold [label=" analytical model"];
+  gold -> semantic [label=" business truth"];
+  semantic -> consume [label=" governed consumption"];
+}

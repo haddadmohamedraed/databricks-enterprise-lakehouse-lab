@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=TB, labelloc=t, label="Troubleshooting Evidence Map", fontsize=20];
+  node [shape=box, style="rounded", fontname="DejaVu Sans"];
+  symptom [label="Symptom\nwrong data / slow run / failed task"];
+  workflow [label="Workflow evidence\nJob run DAG / task retries"];
+  spark [label="Compute evidence\nSpark UI / query profile\nshuffle / skew / spill / joins"];
+  data [label="Data evidence\nquality checks / quarantine\nrow counts / schema"];
+  delta [label="Delta evidence\nDESCRIBE HISTORY / time travel"];
+  lineage [label="Governance evidence\nUnity Catalog lineage / permissions"];
+  pipeline [label="Streaming evidence\nLakeflow event log / progress / expectations"];
+  root [label="Root cause + fix + regression test"];
+  symptom -> workflow;
+  symptom -> spark;
+  symptom -> data;
+  symptom -> delta;
+  symptom -> lineage;
+  symptom -> pipeline;
+  workflow -> root;
+  spark -> root;
+  data -> root;
+  delta -> root;
+  lineage -> root;
+  pipeline -> root;
+}

@@ -1,0 +1,19 @@
+# OPTIONAL: copy this to a .yml file only after filling your SQL warehouse ID.
+# SQL Alert v2 resources are supported by current Declarative Automation Bundles.
+# Exact alert evaluation/schedule fields evolve; the recommended portfolio workflow is
+# to create the first alert in the UI, then compare/export its resource shape before committing.
+#
+# Required top-level shape:
+# resources:
+#   alerts:
+#     revenue_guardrail:
+#       display_name: Revenue guardrail
+#       warehouse_id: <YOUR_SQL_WAREHOUSE_ID>
+#       query_text: |
+#         SELECT COUNT(*) AS bad_rows
+#         FROM ${var.catalog}.gold.fact_sales
+#         WHERE net_amount < 0
+#       evaluation: <export/current-CLI evaluation map>
+#       schedule: <export/current-CLI schedule map>
+#
+# See docs/16-monitoring.md for a UI-first alert lab and system-table monitoring queries.

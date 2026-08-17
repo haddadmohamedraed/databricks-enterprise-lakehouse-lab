@@ -1,0 +1,14 @@
+[
+  {
+    "customer_id": 1,
+    "email": "Alice@Example.com",
+    "country": "FR",
+    "segment": "VIP"
+  },
+  {
+    "customer_id": 2,
+    "email": "bob@example.com",
+    "country": "DE",
+    "segment": "NEW"
+  }
+]

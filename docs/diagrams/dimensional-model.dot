@@ -1,0 +1,11 @@
+digraph G {
+  graph [labelloc=t, label="Gold Dimensional Model", fontsize=20, ranksep=0.8];
+  node [shape=record, fontname="DejaVu Sans"];
+  fact [label="{fact_sales|order_id|customer_key FK|product_key FK|date_key FK|channel|quantity|gross_amount|discount_amount|net_amount}"];
+  customer [label="{dim_customer|customer_key PK|customer_id|email|country|segment}"];
+  product [label="{dim_product|product_key PK|product_id|product_name|category|unit_price}"];
+  date [label="{dim_date|date_key PK|date|year|quarter|month|month_name}"];
+  customer -> fact [label=" 1 : N"];
+  product -> fact [label=" 1 : N"];
+  date -> fact [label=" 1 : N"];
+}

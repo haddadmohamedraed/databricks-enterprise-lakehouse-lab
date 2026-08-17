@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550">
+<rect width="1200" height="100%" fill="#f7f7f8"/>
+<rect x="25" y="25" width="1150" height="80" rx="14" fill="#ffffff" stroke="#444"/>
+<text x="55" y="62" font-family="Arial" font-size="26" font-weight="700">Genie Agent / Space</text>
+<text x="55" y="89" font-family="Arial" font-size="16">Natural-language analytics quality checklist</text>
+<rect x="55" y="130" width="1090" height="60" rx="10" fill="#ffffff" stroke="#777"/>
+<circle cx="85" cy="160" r="17" fill="#ddd" stroke="#555"/>
+<text x="80" y="166" font-family="Arial" font-size="16" font-weight="700">1</text>
+<text x="120" y="155" font-family="Arial" font-size="17" font-weight="700">Trusted data</text>
+<text x="120" y="177" font-family="Arial" font-size="14">Attach the sales Metric View and only necessary Gold assets.</text>
+<rect x="55" y="210" width="1090" height="60" rx="10" fill="#ffffff" stroke="#777"/>
+<circle cx="85" cy="240" r="17" fill="#ddd" stroke="#555"/>
+<text x="80" y="246" font-family="Arial" font-size="16" font-weight="700">2</text>
+<text x="120" y="235" font-family="Arial" font-size="17" font-weight="700">Instructions</text>
+<text x="120" y="257" font-family="Arial" font-size="14">Add business definitions, date behavior and ambiguity rules.</text>
+<rect x="55" y="290" width="1090" height="60" rx="10" fill="#ffffff" stroke="#777"/>
+<circle cx="85" cy="320" r="17" fill="#ddd" stroke="#555"/>
+<text x="80" y="326" font-family="Arial" font-size="16" font-weight="700">3</text>
+<text x="120" y="315" font-family="Arial" font-size="17" font-weight="700">Sample questions</text>
+<text x="120" y="337" font-family="Arial" font-size="14">Seed representative analyst/business questions.</text>
+<rect x="55" y="370" width="1090" height="60" rx="10" fill="#ffffff" stroke="#777"/>
+<circle cx="85" cy="400" r="17" fill="#ddd" stroke="#555"/>
+<text x="80" y="406" font-family="Arial" font-size="16" font-weight="700">4</text>
+<text x="120" y="395" font-family="Arial" font-size="17" font-weight="700">Verify SQL</text>
+<text x="120" y="417" font-family="Arial" font-size="14">Inspect generated SQL and compare with trusted query results.</text>
+<rect x="55" y="450" width="1090" height="60" rx="10" fill="#ffffff" stroke="#777"/>
+<circle cx="85" cy="480" r="17" fill="#ddd" stroke="#555"/>
+<text x="80" y="486" font-family="Arial" font-size="16" font-weight="700">5</text>
+<text x="120" y="475" font-family="Arial" font-size="17" font-weight="700">Improve semantics</text>
+<text x="120" y="497" font-family="Arial" font-size="14">Fix metadata/modeling rather than relying on prompt hacks.</text>
+<text x="55" y="530" font-family="Arial" font-size="13" font-style="italic">Illustrative navigation card — replace with screenshots from your own workspace for portfolio use.</text>
+</svg>

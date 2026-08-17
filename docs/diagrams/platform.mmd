@@ -1,0 +1,7 @@
+flowchart LR
+GitHub --> Bundle[Declarative Automation Bundle]
+Bundle --> Databricks
+Databricks --> UC[Unity Catalog]
+UC --> Bronze --> Silver --> Gold --> MetricView[Metric View]
+MetricView --> Dashboard
+MetricView --> Genie
