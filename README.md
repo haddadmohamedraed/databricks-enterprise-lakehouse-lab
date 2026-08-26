@@ -23,6 +23,8 @@ A GitHub-ready, hands-on Databricks project for learning and demonstrating moder
 - Monitoring: job runs, query history, lineage, Delta history, pipeline event log.
 - Troubleshooting labs: schema drift, duplicates, skew, bad joins, late events, checkpoint recovery.
 
+![Databricks Enterprise Lakehouse Lab Architecture](docs/diagrams/architecture.png)
+
 ## Architecture
 
 ```mermaid
