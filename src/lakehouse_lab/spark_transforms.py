@@ -21,9 +21,14 @@ def clean_orders(df):
 
 def clean_events(df):
     from pyspark.sql import functions as F
-    return (
+    cleaned = (
         df.filter(F.col("event_id").isNotNull())
-          .withColumn("event_ts", F.to_timestamp("event_ts"))
-          .withWatermark("event_ts", "30 minutes")
-          .dropDuplicatesWithinWatermark(["event_id"])
+        .withColumn("event_ts", F.to_timestamp("event_ts"))
     )
+    if df.isStreaming:
+        return (
+            cleaned
+            .withWatermark("event_ts", "30 minutes")
+            .dropDuplicatesWithinWatermark(["event_id"])
+        )
+    return cleaned.dropDuplicates(["event_id"])

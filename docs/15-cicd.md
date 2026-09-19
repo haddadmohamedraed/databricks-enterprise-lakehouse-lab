@@ -1,6 +1,6 @@
 # 15 — CI/CD
 
-`ci.yml` is immediately useful: unit tests + static repo validation + wheel build.
+`build.yml` is immediately useful: unit tests + static repo validation + wheel build.
 
 `deploy.yml` is deliberately gated by `ENABLE_DATABRICKS_DEPLOY`. Free Edition learning is simplest with local OAuth U2M. Enterprise automation should use non-human workload identity / OAuth M2M according to your organization's policy.
 
