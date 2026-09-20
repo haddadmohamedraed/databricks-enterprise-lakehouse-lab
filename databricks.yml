@@ -1,6 +1,6 @@
 bundle:
   name: databricks-enterprise-lakehouse-lab
-  databricks_cli_version: '>= 1.3.0'
+  databricks_cli_version: '>= 1.8.0'
   engine: direct
 
 include:
@@ -8,11 +8,19 @@ include:
 
 variables:
   catalog:
-    description: Existing Unity Catalog catalog used by the lab.
-    default: lakehouse_lab
+    description: Prefix used for Unity Catalog catalog used by the lab.
+    default: lakehouse_lab_
+  env:
+    description: Deployment environment.
   raw_volume:
     description: Managed volume used as a file landing zone.
     default: raw_landing
+  root_path:
+    description: Workspace root path used by the bundle deployment.
+    default: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+workspace:
+  root_path: ${var.root_path}
 
 artifacts:
   default:
@@ -21,13 +29,27 @@ artifacts:
     build: python -m pip wheel --no-deps --no-build-isolation . -w dist
     path: .
 
+scripts:
+  bootstrap_catalog:
+    env:
+      CATALOG_NAME: ${var.catalog}${var.env}
+      TARGET: ${bundle.target}
+      CATALOG_RESOURCE_KEY: lakehouse
+    content: python scripts/bootstrap_catalog.py
+
 targets:
   dev:
     default: true
-    # Deliberately no development mode: this single-user Free Edition lab keeps UC
-    # schema/volume names stable (bronze, silver, gold, raw_landing).
+    variables:
+      env: dev
+
+  test:
+    variables:
+      env: test
 
   prod:
     mode: production
-    workspace:
-      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      env: prod
+    git:
+      branch: master

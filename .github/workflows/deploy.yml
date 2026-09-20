@@ -1,28 +1,42 @@
 name: deploy
+
 on:
   workflow_dispatch:
-  push:
-    branches: [master]
-
-# Free Edition is best used with local interactive OAuth for learning.
-# For enterprise CI/CD use workload identity / OAuth M2M and store only non-secret identifiers in GitHub.
-# This workflow is intentionally a template: configure auth per your workspace/account policy.
+    inputs:
+      target:
+        description: Databricks Bundle target
+        required: true
+        default: dev
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
 
 jobs:
   validate-and-deploy:
     runs-on: ubuntu-latest
-    if: ${{ vars.ENABLE_DATABRICKS_DEPLOY == 'true' }}
+
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_BUNDLE_TARGET: ${{ inputs.target }}
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Install Databricks CLI
         uses: databricks/setup-cli@v1.12.1
-      - name: Validate
-        env:
-          DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
-          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-        run: databricks bundle validate -t dev --var catalog=${{ vars.DATABRICKS_CATALOG }}
-      - name: Deploy
-        env:
-          DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
-          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-        run: databricks bundle deploy -t dev --var catalog=${{ vars.DATABRICKS_CATALOG }}
+
+      - name: Validate bundle
+        run: databricks bundle validate
+
+      - name: Bootstrap environment catalog
+        run: databricks bundle run bootstrap_catalog
+
+      - name: Plan deployment
+        run: databricks bundle plan
+
+      - name: Deploy bundle
+        run: databricks bundle deploy --auto-approve

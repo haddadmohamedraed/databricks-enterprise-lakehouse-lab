@@ -1,34 +1,35 @@
 resources:
+
   schemas:
     bronze:
       name: bronze
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       comment: Raw append-oriented Delta tables with ingestion metadata.
     silver:
       name: silver
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       comment: Cleaned, deduplicated and conformed data.
     gold:
       name: gold
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       comment: Dimensional model and curated analytical tables.
     semantic:
       name: semantic
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       comment: Metric views and business semantic assets.
     ops:
       name: ops
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       comment: Operational control, quality results and observability assets.
     pipeline_lab:
       name: pipeline_lab
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       comment: Isolated Lakeflow Spark Declarative Pipelines learning schema.
 
   volumes:
     raw_landing:
       name: ${var.raw_volume}
-      catalog_name: ${var.catalog}
+      catalog_name: ${var.catalog}${var.env}
       schema_name: ${resources.schemas.bronze.name}
       volume_type: MANAGED
       comment: File landing area used for batch and streaming labs.

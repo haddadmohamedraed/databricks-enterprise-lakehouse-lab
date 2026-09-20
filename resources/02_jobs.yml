@@ -1,14 +1,14 @@
 resources:
   jobs:
     e2e_lakehouse:
-      name: enterprise-lakehouse-e2e
-      description: Sequential Free Edition friendly Bronze -> Silver -> Gold -> semantic workflow.
+      name: enterprise-lakehouse-e2e-${var.env}
+      description: Sequential Free Edition friendly Bronze -> Silver -> Gold -> semantic for the ${var.env} workflow.
       performance_target: STANDARD
-      max_concurrent_runs: 1
+      max_concurrent_runs: 3
 
       parameters:
         - name: catalog
-          default: ${var.catalog}
+          default: ${var.catalog}${var.env}
         - name: raw_volume
           default: ${var.raw_volume}
 
@@ -21,6 +21,7 @@ resources:
 
       tasks:
         - task_key: bootstrap_and_seed
+          #disabled: true
           environment_key: default
           python_wheel_task:
             package_name: lakehouse_lab

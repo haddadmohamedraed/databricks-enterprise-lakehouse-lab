@@ -1,8 +1,8 @@
 resources:
   pipelines:
     quality_pipeline_lab:
-      name: quality-pipeline-lab
-      catalog: ${var.catalog}
+      name: quality-pipeline-lab-${var.env}
+      catalog: ${var.catalog}${var.env}
       schema: ${resources.schemas.pipeline_lab.name}
       serverless: true
       continuous: false
@@ -11,9 +11,9 @@ resources:
         - file:
             path: ../src/pipelines/quality_pipeline.py
       configuration:
-        lab.catalog: ${var.catalog}
+        lab.catalog: ${var.catalog}${var.env}
         lab.raw_volume: ${var.raw_volume}
       event_log:
-        catalog: ${var.catalog}
+        catalog: ${var.catalog}${var.env}
         schema: ${resources.schemas.ops.name}
         name: pipeline_event_log

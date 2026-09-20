@@ -84,6 +84,9 @@ If your user can create catalogs:
 ```sql
 CREATE CATALOG IF NOT EXISTS lakehouse_lab
 COMMENT 'Hands-on Databricks enterprise lakehouse learning project';
+
+NOW we can use the Bootstarp script:
+databricks bundle run -t dev bootstrap_catalog
 ```
 
 If you cannot create a catalog, use a catalog where you have `CREATE SCHEMA` and pass it to the bundle with `--var catalog=<catalog>`.
@@ -102,7 +105,13 @@ python scripts/validate_repo.py
 
 ```bash
 databricks bundle validate -t dev --var catalog=lakehouse_lab
+
+After bundle validation we should always inspect what is the deployment plan:
+databricks bundle plan -t dev
+
 databricks bundle deploy   -t dev --var catalog=lakehouse_lab
+
+After environment separation, no need to name the catalog
 ```
 
 ### 5. Run the end-to-end job
