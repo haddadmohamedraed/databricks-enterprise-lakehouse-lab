@@ -29,7 +29,7 @@ if re.search(r'package_name:\s+databricks_enterprise', job):
     raise SystemExit('Old mismatched package_name found.')
 
 bundle = (root / 'databricks.yml').read_text()
-if "databricks_cli_version: '>= 1.3.0'" not in bundle:
+if "databricks_cli_version: '>= 1.8.0'" not in bundle:
     raise SystemExit('Bundle CLI floor should cover current direct engine + optional Genie resource workflow.')
 
 readme = (root / 'README.md').read_text()
