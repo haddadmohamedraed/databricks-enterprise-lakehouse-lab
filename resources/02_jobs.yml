@@ -29,6 +29,7 @@ resources:
             named_parameters:
               catalog: "{{job.parameters.catalog}}"
               raw_volume: "{{job.parameters.raw_volume}}"
+              env: ${var.env}
 
         - task_key: quality_pipeline
           depends_on:
