@@ -51,5 +51,7 @@ targets:
     mode: production
     variables:
       env: prod
+    workspace:
+      root_path: ${var.root_path}
     git:
       branch: master
