@@ -1,0 +1,45 @@
+dev:
+  customers: 200
+  orders: 1200
+  events: 500
+
+  customer_seed: 42
+  order_seed: 43
+  event_seed: 44
+
+  order_history_days: 90
+  event_history_minutes: 120
+
+  duplicate_orders: 2
+
+
+test:
+  customers: 500
+  orders: 3000
+  events: 1000
+
+  customer_seed: 142
+  order_seed: 143
+  event_seed: 144
+
+  order_history_days: 180
+  event_history_minutes: 240
+
+  duplicate_orders: 3
+
+  fixed_now: "2026-01-01T12:00:00+00:00"
+
+
+prod:
+  customers: 2000
+  orders: 10000
+  events: 5000
+
+  customer_seed: 242
+  order_seed: 243
+  event_seed: 244
+
+  order_history_days: 400
+  event_history_minutes: 1440
+
+  duplicate_orders: 1
