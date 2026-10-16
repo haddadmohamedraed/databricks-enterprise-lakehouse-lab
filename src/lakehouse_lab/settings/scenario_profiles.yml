@@ -1,0 +1,58 @@
+baseline:
+  seed: 1000
+
+  bad_data:
+    enabled: false
+    null_customer_rate: 0.0
+    negative_amount_rate: 0.0
+    invalid_country_rate: 0.0
+
+  schema_drift:
+    enabled: false
+    extra_order_column: false
+    extra_event_column: false
+
+  skew:
+    enabled: false
+    hot_customer_id: 1
+    hot_customer_rate: 0.0
+
+
+dev_stress:
+  seed: 2000
+
+  bad_data:
+    enabled: true
+    null_customer_rate: 0.02
+    negative_amount_rate: 0.01
+    invalid_country_rate: 0.01
+
+  schema_drift:
+    enabled: true
+    extra_order_column: true
+    extra_event_column: true
+
+  skew:
+    enabled: true
+    hot_customer_id: 1
+    hot_customer_rate: 0.35
+
+
+test_validation:
+  seed: 3000
+
+  bad_data:
+    enabled: true
+    null_customer_rate: 0.01
+    negative_amount_rate: 0.01
+    invalid_country_rate: 0.01
+
+  schema_drift:
+    enabled: false
+    extra_order_column: false
+    extra_event_column: false
+
+  skew:
+    enabled: true
+    hot_customer_id: 1
+    hot_customer_rate: 0.20

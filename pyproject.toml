@@ -24,7 +24,9 @@ semantic = "lakehouse_lab.jobs.semantic:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-lakehouse_lab = ["settings/env_profiles.yml"]
+"lakehouse_lab.settings" = [
+    "*.yml"
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

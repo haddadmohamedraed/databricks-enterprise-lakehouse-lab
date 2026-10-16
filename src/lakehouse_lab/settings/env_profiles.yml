@@ -12,6 +12,8 @@ dev:
 
   duplicate_orders: 2
 
+  scenario_profile: dev_stress
+
 
 test:
   customers: 500
@@ -29,6 +31,8 @@ test:
 
   fixed_now: "2026-01-01T12:00:00+00:00"
 
+  scenario_profile: test_validation
+
 
 prod:
   customers: 2000
@@ -43,3 +47,5 @@ prod:
   event_history_minutes: 1440
 
   duplicate_orders: 1
+
+  scenario_profile: baseline

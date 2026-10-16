@@ -14,6 +14,11 @@ from lakehouse_lab.generation.products import (
 )
 from lakehouse_lab.settings import (
     get_environment_profile,
+    get_scenario_profile
+)
+
+from lakehouse_lab.generation.scenarios import (
+    inject_bad_data,
 )
 
 
@@ -23,6 +28,10 @@ def generate_environment_data(
 
     profile = get_environment_profile(
         env
+    )
+
+    scenario = get_scenario_profile(
+        profile.scenario_profile
     )
 
     now = (
@@ -61,6 +70,13 @@ def generate_environment_data(
     )
 
     products = generate_products()
+
+    customers, orders = inject_bad_data(
+        customers=customers,
+        orders=orders,
+        scenario=scenario.bad_data,
+        seed=scenario.seed,
+    )
 
     return {
         "customers": customers,

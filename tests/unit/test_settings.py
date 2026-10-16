@@ -3,6 +3,7 @@ import pytest
 from lakehouse_lab.settings import (
     DataProfile,
     get_environment_profile,
+    get_scenario_profile
 )
 
 
@@ -53,3 +54,72 @@ def test_unknown_environment_fails():
         match="Unsupported environment",
     ):
         get_environment_profile("staging")
+
+def test_dev_uses_dev_stress_scenario():
+    profile = get_environment_profile(
+        "dev"
+    )
+
+    assert (
+        profile.scenario_profile
+        == "dev_stress"
+    )
+
+
+def test_uses_validation_scenario():
+    profile = get_environment_profile(
+        "test"
+    )
+
+    assert (
+        profile.scenario_profile
+        == "test_validation"
+    )
+
+
+def test_prod_uses_baseline_scenario():
+    profile = get_environment_profile(
+        "prod"
+    )
+
+    assert (
+        profile.scenario_profile
+        == "baseline"
+    )
+
+
+def test_baseline_scenario_is_clean():
+    scenario = get_scenario_profile(
+        "baseline"
+    )
+
+    assert scenario.bad_data.enabled is False
+    assert scenario.schema_drift.enabled is False
+    assert scenario.skew.enabled is False
+
+
+def test_dev_stress_scenario():
+    scenario = get_scenario_profile(
+        "dev_stress"
+    )
+
+    assert scenario.bad_data.enabled is True
+    assert scenario.schema_drift.enabled is True
+    assert scenario.skew.enabled is True
+
+    assert (
+        scenario.skew.hot_customer_rate
+        == 0.35
+    )
+
+
+def test_unknown_scenario_fails():
+    import pytest
+
+    with pytest.raises(
+        ValueError,
+        match="Unsupported scenario profile",
+    ):
+        get_scenario_profile(
+            "does_not_exist"
+        )
