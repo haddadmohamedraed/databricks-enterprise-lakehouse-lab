@@ -1,4 +1,4 @@
-from lakehouse_lab.data_generator_V2 import (
+from lakehouse_lab.generation import (
     generate_environment_data,
 )
 

@@ -1,6 +1,6 @@
 from lakehouse_lab.jobs._common import parser, spark_session
 from lakehouse_lab.config import LabConfig
-from lakehouse_lab.data_generator_V2 import generate_environment_data
+from lakehouse_lab.generation import generate_environment_data
 
 
 def _write_json_dataset(spark, path, rows):

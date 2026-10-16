@@ -1,0 +1,70 @@
+from datetime import datetime, timezone
+
+from lakehouse_lab.generation.customers import (
+    generate_customers,
+)
+from lakehouse_lab.generation.events import (
+    generate_events,
+)
+from lakehouse_lab.generation.orders import (
+    generate_orders,
+)
+from lakehouse_lab.generation.products import (
+    generate_products,
+)
+from lakehouse_lab.settings import (
+    get_environment_profile,
+)
+
+
+def generate_environment_data(
+    env: str,
+) -> dict[str, list[dict]]:
+
+    profile = get_environment_profile(
+        env
+    )
+
+    now = (
+        profile.fixed_now
+        if profile.fixed_now
+        else datetime.now(
+            timezone.utc
+        )
+    )
+
+    customers = generate_customers(
+        n=profile.customers,
+        seed=profile.customer_seed,
+    )
+
+    orders = generate_orders(
+        n=profile.orders,
+        seed=profile.order_seed,
+        customer_count=
+            profile.customers,
+        history_days=
+            profile.order_history_days,
+        duplicate_orders=
+            profile.duplicate_orders,
+        now=now,
+    )
+
+    events = generate_events(
+        n=profile.events,
+        seed=profile.event_seed,
+        customer_count=
+            profile.customers,
+        history_minutes=
+            profile.event_history_minutes,
+        now=now,
+    )
+
+    products = generate_products()
+
+    return {
+        "customers": customers,
+        "orders": orders,
+        "events": events,
+        "products": products,
+    }
