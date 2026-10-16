@@ -18,6 +18,7 @@ def orders_stream_bronze():
 
 @dp.table(name="orders_stream_silver", comment="Validated streaming orders")
 @dp.expect_or_drop("valid_order_id", "order_id IS NOT NULL")
+@dp.expect_or_drop("valid_customer_id", "customer_id IS NOT NULL")
 @dp.expect_or_drop("non_negative_amount", "gross_amount >= 0")
 def orders_stream_silver():
     return (
