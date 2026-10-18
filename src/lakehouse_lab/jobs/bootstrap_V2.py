@@ -26,7 +26,7 @@ def _write_json_batch(
         spark.createDataFrame(rows)
         .coalesce(1)
         .write
-        .mode("errorifexists")
+        .mode("append")
         .json(batch_path)
     )
 
