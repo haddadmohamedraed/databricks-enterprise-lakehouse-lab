@@ -18,7 +18,7 @@ from lakehouse_lab.settings import (
 )
 
 from lakehouse_lab.generation.scenarios import (
-    inject_bad_data,
+    inject_bad_data, inject_order_skew
 )
 
 
@@ -70,6 +70,12 @@ def generate_environment_data(
     )
 
     products = generate_products()
+
+    orders = inject_order_skew(
+        orders=orders,
+        scenario=scenario.skew,
+        seed=scenario.seed + 100,
+    )
 
     customers, orders = inject_bad_data(
         customers=customers,

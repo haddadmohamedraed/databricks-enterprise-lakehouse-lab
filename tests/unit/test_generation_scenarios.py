@@ -1,6 +1,7 @@
 from lakehouse_lab.generation.scenarios import (
     INVALID_COUNTRY,
     inject_bad_data,
+    inject_order_skew
 )
 
 from lakehouse_lab.generation import (
@@ -9,6 +10,7 @@ from lakehouse_lab.generation import (
 
 from lakehouse_lab.settings import (
     BadDataScenario,
+    SkewScenario
 )
 
 def test_disabled_bad_data_keeps_data_unchanged():
@@ -207,3 +209,87 @@ def test_prod_baseline_contains_no_bad_data():
         order["gross_amount"] >= 0
         for order in data["orders"]
     )
+
+def test_disabled_skew_keeps_orders_unchanged():
+
+    orders = [
+        {
+            "order_id": i,
+            "customer_id": i,
+        }
+        for i in range(1, 101)
+    ]
+
+    scenario = SkewScenario(
+        enabled=False,
+        hot_customer_id=1,
+        hot_customer_rate=0.50,
+    )
+
+    result = inject_order_skew(
+        orders,
+        scenario,
+        seed=42,
+    )
+
+    assert result == orders
+
+def test_order_skew_is_deterministic():
+
+    orders = [
+        {
+            "order_id": i,
+            "customer_id": i + 1000,
+        }
+        for i in range(1, 101)
+    ]
+
+    scenario = SkewScenario(
+        enabled=True,
+        hot_customer_id=1,
+        hot_customer_rate=0.35,
+    )
+
+    first = inject_order_skew(
+        orders,
+        scenario,
+        seed=42,
+    )
+
+    second = inject_order_skew(
+        orders,
+        scenario,
+        seed=42,
+    )
+
+    assert first == second
+
+def test_order_skew_rate():
+
+    orders = [
+        {
+            "order_id": i,
+            "customer_id": i + 1000,
+        }
+        for i in range(1, 101)
+    ]
+
+    scenario = SkewScenario(
+        enabled=True,
+        hot_customer_id=1,
+        hot_customer_rate=0.35,
+    )
+
+    result = inject_order_skew(
+        orders,
+        scenario,
+        seed=42,
+    )
+
+    hot_orders = {
+        row["order_id"]
+        for row in result
+        if row["customer_id"] == 1
+    }
+
+    assert len(hot_orders) == 35

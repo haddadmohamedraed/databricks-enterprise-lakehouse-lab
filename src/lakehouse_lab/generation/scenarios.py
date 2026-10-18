@@ -3,7 +3,7 @@ from __future__ import annotations
 import random
 
 from lakehouse_lab.settings import (
-    BadDataScenario,
+    BadDataScenario, SkewScenario
 )
 
 
@@ -133,3 +133,51 @@ def inject_bad_data(
             )
 
     return customers, orders
+
+def inject_order_skew(
+    orders: list[dict],
+    scenario: SkewScenario,
+    seed: int,
+) -> list[dict]:
+    """
+    Concentrate a deterministic percentage of unique orders
+    onto one customer_id.
+
+    Duplicate physical rows for the same order_id receive
+    the same customer_id.
+    """
+
+    orders = [
+        dict(row)
+        for row in orders
+    ]
+
+    if not scenario.enabled:
+        return orders
+
+    randomizer = random.Random(seed)
+
+    order_ids = sorted(
+        {
+            row["order_id"]
+            for row in orders
+            if row["order_id"] is not None
+        }
+    )
+
+    skewed_order_ids = _sample_values(
+        order_ids,
+        scenario.hot_customer_rate,
+        randomizer,
+    )
+
+    for order in orders:
+        if (
+            order["order_id"]
+            in skewed_order_ids
+        ):
+            order["customer_id"] = (
+                scenario.hot_customer_id
+            )
+
+    return orders
