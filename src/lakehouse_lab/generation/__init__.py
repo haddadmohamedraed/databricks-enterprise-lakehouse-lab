@@ -13,8 +13,17 @@ from lakehouse_lab.generation.products import (
 from lakehouse_lab.generation.service import (
     generate_environment_data,
 )
-
+from lakehouse_lab.generation.schema_drift import (
+    evolve_events_schema,
+    evolve_orders_schema,
+)
 
 __all__ = [
-    "generate_environment_data"
+    "generate_customers",
+    "generate_orders",
+    "generate_events",
+    "generate_products",
+    "generate_environment_data",
+    "evolve_orders_schema",
+    "evolve_events_schema",
 ]
