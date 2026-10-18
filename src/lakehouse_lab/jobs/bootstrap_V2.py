@@ -1,22 +1,44 @@
 from lakehouse_lab.jobs._common import parser, spark_session
 from lakehouse_lab.config import LabConfig
 from lakehouse_lab.generation import generate_environment_data
+from datetime import datetime, timezone
+from lakehouse_lab.generation.landing import (
+    add_batch_metadata,
+    build_batch_id,
+)
 
 
-def _write_json_dataset(spark, path, rows):
-    """
-    Write a generated dataset as JSON into the environment raw volume.
-    """
+def _write_json_batch(
+    spark,
+    base_path: str,
+    dataset_name: str,
+    batch_id: str,
+    rows: list[dict],
+) -> None:
+
+    batch_path = (
+        f"{base_path}/"
+        f"{dataset_name}/"
+        f"{batch_id}"
+    )
+
     (
         spark.createDataFrame(rows)
         .coalesce(1)
         .write
-        .mode("overwrite")
-        .json(path)
+        .mode("errorifexists")
+        .json(batch_path)
+    )
+
+    print(
+        f"Landed {len(rows)} rows "
+        f"for {dataset_name} "
+        f"in {batch_path}"
     )
 
 
 def main(**kwargs):
+
     # ---------------------------------------------------------
     # Parameters
     # ---------------------------------------------------------
@@ -26,7 +48,6 @@ def main(**kwargs):
         raw_volume = kwargs.get("raw_volume", "raw_landing")
         env = kwargs.get("env", "dev")
     else:
-        # _common.parser supports additional arguments through parser(*extra)
         args = parser("env").parse_args()
 
         catalog = args.catalog
@@ -54,8 +75,6 @@ def main(**kwargs):
     # Unity Catalog objects
     # ---------------------------------------------------------
 
-    # Normally created by the Bundle.
-    # Keeping IF NOT EXISTS makes bootstrap independently runnable.
     schemas = [
         "bronze",
         "silver",
@@ -82,33 +101,47 @@ def main(**kwargs):
 
     data = generate_environment_data(env)
 
-    # Example:
-    #
-    # {
-    #     "customers": [...],
-    #     "orders": [...],
-    #     "events": [...],
-    #     "products": [...]
-    # }
-
     base = config.volume_root
 
     # ---------------------------------------------------------
-    # Seed raw volume
+    # Batch metadata
+    # ---------------------------------------------------------
+
+    generated_at = datetime.now(timezone.utc)
+
+    batch_id = build_batch_id(generated_at)
+
+    print(f"Batch ID    : {batch_id}")
+    print(f"Generated at: {generated_at.isoformat()}")
+
+    # ---------------------------------------------------------
+    # Seed raw volume — immutable batches
     # ---------------------------------------------------------
 
     for dataset_name, rows in data.items():
-        path = f"{base}/{dataset_name}"
 
-        _write_json_dataset(
-            spark=spark,
-            path=path,
-            rows=rows,
+        # Empty datasets cannot be used to infer a Spark schema.
+        if not rows:
+            print(
+                f"Skipping {dataset_name}: "
+                "no rows generated"
+            )
+            continue
+
+        # Add source metadata to every record.
+        enriched_rows = add_batch_metadata(
+            rows,
+            batch_id,
+            generated_at,
         )
 
-        print(
-            f"Seeded {dataset_name}: "
-            f"{len(rows)} rows -> {path}"
+        # Write each dataset into its own batch directory.
+        _write_json_batch(
+            spark=spark,
+            base_path=base,
+            dataset_name=dataset_name,
+            batch_id=batch_id,
+            rows=enriched_rows,
         )
 
     # ---------------------------------------------------------
@@ -118,11 +151,13 @@ def main(**kwargs):
     print()
     print("Bootstrap completed")
     print(f"Environment : {env}")
+    print(f"Batch ID    : {batch_id}")
     print(f"Location    : {base}")
 
     for dataset_name, rows in data.items():
         print(
-            f"{dataset_name:<10}: {len(rows):>8} rows"
+            f"{dataset_name:<15}: "
+            f"{len(rows):>8} rows"
         )
 
 

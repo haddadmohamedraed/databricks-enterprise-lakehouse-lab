@@ -15,7 +15,7 @@ def main(**kwargs):
         'events_raw': f'{base}/events',
     }
     for table,path in sources.items():
-        df=(spark.read.json(path)
+        df=(spark.read.option("recursiveFileLookup","true").json(path)
             .withColumn('_ingested_at',F.current_timestamp())
             .withColumn('_source_file',F.col("_metadata.file_path")))
         (df.write.format('delta').mode('overwrite').option('overwriteSchema','true').saveAsTable(c.table('bronze',table)))
