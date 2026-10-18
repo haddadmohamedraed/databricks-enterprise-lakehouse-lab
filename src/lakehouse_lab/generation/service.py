@@ -16,11 +16,12 @@ from lakehouse_lab.settings import (
     get_environment_profile,
     get_scenario_profile
 )
-
 from lakehouse_lab.generation.scenarios import (
     inject_bad_data, inject_order_skew
 )
-
+from lakehouse_lab.generation.cdc import (
+    generate_customer_cdc_events,
+)
 
 def generate_environment_data(
     env: str,
@@ -84,9 +85,19 @@ def generate_environment_data(
         seed=scenario.seed,
     )
 
+    customers_cdc = (
+        generate_customer_cdc_events(
+            customers=customers,
+            scenario=scenario.cdc,
+            seed=scenario.seed + 200,
+            now=now,
+        )
+    )
+
     return {
         "customers": customers,
         "orders": orders,
         "events": events,
         "products": products,
+        "customers_cdc": customers_cdc
     }

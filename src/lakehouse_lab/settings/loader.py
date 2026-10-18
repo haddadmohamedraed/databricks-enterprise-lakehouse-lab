@@ -8,6 +8,7 @@ import yaml
 
 from lakehouse_lab.settings.models import (
     BadDataScenario,
+    CdcScenario,
     DataProfile,
     ScenarioProfile,
     SchemaDriftScenario,
@@ -155,6 +156,22 @@ def get_scenario_profile(
         "schema_drift"
     ]
     skew = config["skew"]
+    cdc = config["cdc"]
+
+    # Validate CDC new customer count
+    new_customer_count = cdc.get("new_customer_count")
+
+    if isinstance(new_customer_count, bool) or not isinstance(
+            new_customer_count, int
+    ):
+        raise ValueError(
+            "cdc.new_customer_count must be an integer"
+        )
+
+    if new_customer_count < 0:
+        raise ValueError(
+            "cdc.new_customer_count must be >= 0"
+        )
 
     return ScenarioProfile(
         seed=int(config["seed"]),
@@ -215,5 +232,21 @@ def get_scenario_profile(
                     "hot_customer_rate"
                 ],
             ),
+        ),
+
+        cdc=CdcScenario(
+            enabled=cdc["enabled"],
+
+            update_rate=_validate_rate(
+                "update_rate",
+                cdc["update_rate"],
+            ),
+
+            delete_rate=_validate_rate(
+                "delete_rate",
+                cdc["delete_rate"],
+            ),
+
+            new_customer_count=new_customer_count,
         ),
     )

@@ -17,6 +17,12 @@ baseline:
     hot_customer_id: 1
     hot_customer_rate: 0.0
 
+  cdc:
+    enabled: false
+    update_rate: 0.0
+    delete_rate: 0.0
+    new_customer_count: 0
+
 
 dev_stress:
   seed: 2000
@@ -37,6 +43,12 @@ dev_stress:
     hot_customer_id: 1
     hot_customer_rate: 0.35
 
+  cdc:
+    enabled: true
+    update_rate: 0.10
+    delete_rate: 0.03
+    new_customer_count: 5
+
 
 test_validation:
   seed: 3000
@@ -56,3 +68,9 @@ test_validation:
     enabled: true
     hot_customer_id: 1
     hot_customer_rate: 0.20
+
+  cdc:
+    enabled: true
+    update_rate: 0.05
+    delete_rate: 0.02
+    new_customer_count: 5

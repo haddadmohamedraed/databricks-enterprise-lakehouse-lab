@@ -5,6 +5,7 @@ from lakehouse_lab.settings.loader import (
 
 from lakehouse_lab.settings.models import (
     BadDataScenario,
+    CdcScenario,
     DataProfile,
     ScenarioProfile,
     SchemaDriftScenario,
@@ -18,6 +19,7 @@ __all__ = [
     "BadDataScenario",
     "SchemaDriftScenario",
     "SkewScenario",
+    "CdcScenario",
     "get_environment_profile",
     "get_scenario_profile",
 ]

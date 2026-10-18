@@ -28,6 +28,14 @@ class SkewScenario:
     hot_customer_id: int = 1
     hot_customer_rate: float = 0.0
 
+@dataclass(frozen=True)
+class CdcScenario:
+    enabled: bool
+
+    update_rate: float = 0.0
+    delete_rate: float = 0.0
+    new_customer_count: int = 0
+
 
 @dataclass(frozen=True)
 class ScenarioProfile:
@@ -35,6 +43,7 @@ class ScenarioProfile:
     bad_data: BadDataScenario
     schema_drift: SchemaDriftScenario
     skew: SkewScenario
+    cdc: CdcScenario
 
 
 @dataclass(frozen=True)
