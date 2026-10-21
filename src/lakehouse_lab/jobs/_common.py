@@ -5,6 +5,7 @@ def parser(*extra):
     p=argparse.ArgumentParser()
     p.add_argument('--catalog', required=True)
     p.add_argument('--raw_volume', default='raw_landing')
+    p.add_argument('--schema_version', default='v1')
     for name in extra:
         p.add_argument(f'--{name}')
     return p
