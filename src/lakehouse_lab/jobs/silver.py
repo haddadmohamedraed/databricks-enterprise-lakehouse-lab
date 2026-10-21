@@ -3,7 +3,8 @@ from lakehouse_lab.config import LabConfig
 from lakehouse_lab.spark_transforms import (
     clean_customers,
     clean_events,
-    classify_orders
+    classify_orders,
+    select_latest_orders
 )
 
 
@@ -22,8 +23,12 @@ def main(**kwargs):
     # Transform customers
     customers = clean_customers(bronze_customers)
 
+    latest_orders = select_latest_orders(
+        bronze_orders
+    )
+
     # Classify orders into valid and invalid datasets
-    orders, invalid_orders = classify_orders(bronze_orders)
+    orders, invalid_orders = classify_orders(latest_orders)
 
     # Transform products
     products = bronze_products.dropDuplicates(["product_id"])

@@ -76,7 +76,7 @@ def classify_orders(df):
             "_dq_valid",
             "_dq_reason",
         )
-        .dropDuplicates(["order_id"])
+        #.dropDuplicates(["order_id"])
     )
 
     invalid = (
@@ -105,3 +105,34 @@ def clean_events(df):
             .dropDuplicatesWithinWatermark(["event_id"])
         )
     return cleaned.dropDuplicates(["event_id"])
+
+def select_latest_orders(df):
+    from pyspark.sql import functions as F
+    from pyspark.sql.window import Window
+
+    latest_order_window = (
+        Window
+        .partitionBy("order_id")
+        .orderBy(
+            F.to_timestamp(
+                "_source_generated_at"
+            ).desc(),
+            F.col(
+                "_source_batch_id"
+            ).desc(),
+        )
+    )
+
+    return (
+        df
+        .withColumn(
+            "_version_rank",
+            F.row_number().over(
+                latest_order_window
+            ),
+        )
+        .filter(
+            F.col("_version_rank") == 1
+        )
+        .drop("_version_rank")
+    )
