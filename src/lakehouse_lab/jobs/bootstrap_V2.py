@@ -1,10 +1,14 @@
 from lakehouse_lab.jobs._common import parser, spark_session
 from lakehouse_lab.config import LabConfig
-from lakehouse_lab.generation import generate_environment_data
+from lakehouse_lab.generation import generate_environment_data, evolve_orders_schema
 from datetime import datetime, timezone
 from lakehouse_lab.generation.landing import (
     add_batch_metadata,
     build_batch_id,
+)
+from lakehouse_lab.settings import (
+    get_environment_profile,
+    get_scenario_profile,
 )
 
 
@@ -47,18 +51,31 @@ def main(**kwargs):
         catalog = kwargs["catalog"]
         raw_volume = kwargs.get("raw_volume", "raw_landing")
         env = kwargs.get("env", "dev")
+        schema_version = kwargs.get("schema_version","v1").lower()
     else:
-        args = parser("env").parse_args()
+        args = parser("env", "schema_version").parse_args()
 
         catalog = args.catalog
         raw_volume = args.raw_volume
         env = args.env or "dev"
+        schema_version = args.schema_version or "v1"
 
     env = env.lower()
+    schema_version = schema_version.lower()
+
+    if schema_version not in {
+        "v1",
+        "v2",
+    }:
+        raise ValueError(
+            f"Unsupported schema_version: "
+            f"{schema_version}"
+        )
 
     print(f"Environment : {env}")
     print(f"Catalog     : {catalog}")
     print(f"Raw volume  : {raw_volume}")
+    print(f"Schema version  : {schema_version}")
 
     # ---------------------------------------------------------
     # Spark / project configuration
@@ -100,6 +117,38 @@ def main(**kwargs):
     # ---------------------------------------------------------
 
     data = generate_environment_data(env)
+
+    if schema_version == "v2":
+        profile = get_environment_profile(env)
+
+        scenario = get_scenario_profile(
+            profile.scenario_profile
+        )
+
+        if (
+                not scenario.schema_drift.enabled
+                or not scenario.schema_drift.extra_order_column
+        ):
+            raise ValueError(
+                f"Schema v2 requested, but "
+                f"scenario '{profile.scenario_profile}' "
+                "does not enable order schema drift."
+            )
+
+        data["orders"] = evolve_orders_schema(
+            orders=data["orders"],
+            scenario=scenario.schema_drift,
+        )
+
+        if (
+                data["orders"]
+                and "fulfillment_priority"
+                not in data["orders"][0]
+        ):
+            raise RuntimeError(
+                "Schema v2 requested but "
+                "'fulfillment_priority' is missing."
+            )
 
     base = config.volume_root
 

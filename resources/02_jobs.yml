@@ -11,6 +11,8 @@ resources:
           default: ${var.catalog}${var.env}
         - name: raw_volume
           default: ${var.raw_volume}
+        - name: schema_version
+          default: v1
 
       environments:
         - environment_key: default
@@ -30,6 +32,7 @@ resources:
               catalog: "{{job.parameters.catalog}}"
               raw_volume: "{{job.parameters.raw_volume}}"
               env: ${var.env}
+              schema_version: "{{job.parameters.schema_version}}"
 
         - task_key: quality_pipeline
           depends_on:
